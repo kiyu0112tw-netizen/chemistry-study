@@ -15,7 +15,7 @@ main{padding:26px 0 60px}.stats{display:grid;grid-template-columns:repeat(3,1fr)
 <div class="workspace"><section id="formulas" class="panel formula-panel"><div class="bar"><div><h2>公式與觀念</h2><span class="en" lang="en">Formulas & terminology</span></div></div><p id="moduleNote" class="note"></p><div id="topicList"></div></section>
 <section id="practice" class="panel practice-panel"><div class="practice-head bar"><div><h2>互動練習</h2><span class="en" lang="en">Interactive practice</span></div><label class="toggle"><input id="englishOnly" type="checkbox"> 只顯示英文題幹</label></div><div class="filters"><div class="filter"><label for="topicSelect">考點 / Topic</label><select id="topicSelect"></select></div><div class="filter"><label for="questionSelect">題目 / Question</label><select id="questionSelect"></select></div></div><div id="questionBox" class="questionbox"><div class="source-tag" id="sourceTag"></div><div id="promptZh" class="prompt"></div><div id="promptEn" class="en" lang="en"></div><p class="notice" id="reviewMode" hidden></p></div>
 <form id="answerForm" novalidate><div id="answerArea" class="answer-area"></div><div class="actions"><button type="submit" class="btn primary" id="checkBtn">檢查答案</button><button type="button" class="btn" id="hintBtn">看提示</button><button type="button" class="btn" id="solutionBtn">逐步詳解</button><button type="button" class="btn" id="nextBtn">下一題 →</button></div></form><div id="feedback" class="feedback neutral" role="status" hidden></div><div id="solution" class="solution" hidden></div><div class="controls-bottom actions"><button class="btn compact" id="variantBtn">練同觀念變化題</button><button class="btn compact" id="saveBtn">＋ 加入錯題本</button><button class="btn compact" id="redoBtn">重做這題</button></div><p class="notice">計算題輸入數字即可，科學記號可用 1.72e21；相對誤差容許 2%。計數與氧化數題需完全相等。</p></section></div>
-<section id="notebook" class="panel notebook"><div class="bar"><div><h2>錯題本</h2><span class="en" lang="en">Mistake notebook</span></div><small id="notebookCount"></small></div><p class="notice">答錯的題目自動加入。重做答對後可按「已掌握」移除；也可練習同考點的另一題。</p><div id="mistakeList" class="mistake-list"></div><div class="tools"><button class="btn compact" id="reviewAll">開始錯題複習</button><button class="btn compact" id="exportBtn">匯出學習紀錄</button><button class="btn compact" id="importBtn">匯入學習紀錄</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="notice"><span class="status-dot"></span>學習紀錄保存在本機瀏覽器。不需登入；換裝置可匯出／匯入 JSON。<span id="storageNotice"></span></p></section>
+<section id="notebook" class="panel notebook"><div class="bar"><div><h2>錯題本</h2><span class="en" lang="en">Mistake notebook</span></div><small id="notebookCount"></small></div><p class="notice">答錯的題目自動加入。重做答對後可按「已掌握」移除；也可練習同考點的另一題。</p><div id="mistakeList" class="mistake-list"></div><div class="tools"><button class="btn compact" id="reviewAll">開始錯題複習</button><button class="btn compact" id="exportBtn">匯出學習紀錄</button><button class="btn compact" id="importBtn">匯入學習紀錄</button><button class="btn compact danger" id="resetBtn">清除本機紀錄</button><input id="importFile" type="file" accept="application/json,.json" hidden></div><p class="notice"><span class="status-dot"></span>學習紀錄保存在本機瀏覽器。不需登入；換裝置可匯出／匯入 JSON。<span id="storageNotice"></span></p></section>
 <section id="scope" class="panel scope"><details open><summary>教材來源與考試範圍說明</summary><ul><li>CH2：普通化學CH2.pdf（核對 PDF p.1–81）</li><li>CH3：普通化學CH3.pdf（核對 PDF p.1–76）</li><li>「講義例題改述」保留可核對的概念、數據與 PDF 頁碼，使用重新撰寫的題幹；「自編題」為延伸練習。</li><li>CH2、CH3 額外例題檔主要是圖片，尚未完整逐題辨讀；補充 A、B 屬於近期自編複習，並非老師確認的考點。</li><li>尚未收到其他章節講義及本次老師考前提醒；之後可以逐章補上。本站不公開原始 PDF。</li></ul></details></section>
 </main><footer class="footer"><div class="wrap"><span>大一化學練習室 · General Chemistry</span><a href="https://github.com/kiyu0112tw-netizen/chemistry-study" target="_blank" rel="noopener">GitHub 原始碼 ↗</a></div></footer>
 <script>
@@ -104,6 +104,40 @@ A('b','dalton','混合氣體分壓為 310 torr 與 190 torr，總壓力是多少
 A('b','heat','系統吸熱 800 J，對外界做功 300 J。ΔU 為何？','A system absorbs 800 J heat and does 300 J work on its surroundings. Find ΔU.',500,'J',['q=+800 J；系統做功 w=−300 J。','ΔU=q+w=800−300=500 J。']);
 A('b','heat','50.0 g 水升溫 8.0°C（c=4.184 J/(g·°C)），求吸熱量。','Calculate heat absorbed by 50.0 g water warming by 8.0°C (c=4.184 J/(g·°C)).',50*4.184*8,'J',['q=mcΔT。','50.0×4.184×8.0=1673.6 J ≈ 1.7×10³ J。']);
 
+A('2','matter','純二氧化碳、海水、純金之中，何者是化合物？','Which of pure carbon dioxide, seawater and pure gold is a compound?','純二氧化碳 / Carbon dioxide','',['CO₂ 由碳、氧以固定比例化學結合。','海水是混合物，金是元素。'],'',['純二氧化碳 / Carbon dioxide','海水 / Seawater','純金 / Gold']);
+A('2','atom','³⁷Cl（Z=17）的中子數是多少？','How many neutrons are in chlorine-37 (Z=17)?',20,'個',['A = 37；Z = 17。','N = 37 − 17 = 20。']);
+A('2','atom','³⁵Cl⁻（Z=17）有多少電子？','How many electrons are in chloride-35 ion Cl− (Z=17)?',18,'個',['中性 Cl 有 17 個電子。','Cl⁻得到 1 個電子，故 18 個。']);
+A('2','periodic','原子序為 20 的元素屬於第幾族？','Which group (1–18) contains the element with atomic number 20?',2,'族',['Z = 20 是 Ca。','位於第 2 族、第 4 週期。']);
+A('3','mole','0.250 mol Cu（M = 63.55 g/mol）重多少？','Find the mass of 0.250 mol Cu (63.55 g/mol).',15.8875,'g',['m=nM。','0.250×63.55=15.8875 g ≈15.9 g。']);
+A('3','mole','0.0750 mol Ne 包含多少個原子？','How many atoms are in 0.0750 mol neon?',.075*6.022e23,'atoms',['N=nNₐ。','0.0750×6.022×10²³=4.5165×10²²。']);
+A('3','mole','22.0 g CO₂（M=44.01 g/mol）含多少分子？','Find the number of molecules in 22.0 g CO2.',22/44.01*6.022e23,'molecules',['n=22.0/44.01≈0.500 mol。','N=nNₐ≈3.01×10²³。']);
+A('3','empirical','實驗式為 NO₂，實驗式莫耳質量 46.01 g/mol，分子莫耳質量 92.02 g/mol。求分子式。','The empirical formula is NO2 (46.01 g/mol) and molecular molar mass is 92.02 g/mol. Find molecular formula.','N2O4','',['k=92.02/46.01=2。','下標全部乘 2，得 N₂O₄。']);
+A('3','stoich','依 4Fe + 3O₂ → 2Fe₂O₃，6.00 mol Fe 對應多少 mol O₂？','For 4Fe + 3O2 → 2Fe2O3, find O2 amount corresponding to 6.00 mol Fe.',4.5,'mol',['係數比為 3/4。','6.00×3/4=4.50 mol。']);
+A('3','stoich','依 4Fe + 3O₂ → 2Fe₂O₃，2.00 mol Fe 可對應多少 g Fe₂O₃？M=159.69 g/mol。','For 4Fe + 3O2 → 2Fe2O3, find product mass corresponding to 2.00 mol Fe.',159.69,'g',['n(Fe₂O₃)=2.00×2/4=1.00 mol。','m=1.00×159.69=159.69 g。']);
+A('3','limiting','依 2Mg + O₂ → 2MgO，5 mol Mg 和 2 mol O₂，哪個是限量試劑？','For 2Mg + O2 → 2MgO, which reactant limits 5 mol Mg and 2 mol O2?','O2','',['Mg：5/2=2.5；O₂：2/1=2。','較小者 O₂ 是限量試劑。'],'',['Mg','O2','兩者同時耗盡 / Neither']);
+A('3','limiting','依 2Mg + O₂ → 2MgO，3 mol Mg 和 2 mol O₂，理論得到多少 mol MgO？','For 2Mg + O2 → 2MgO, calculate MgO amount from 3 mol Mg and 2 mol O2.',3,'mol',['Mg：3/2=1.5；O₂：2，Mg 限量。','1.5×2=3 mol MgO。']);
+A('a','molarity','0.150 mol 溶質存在 0.750 L 溶液，求莫耳濃度。','Find molarity of 0.150 mol solute in 0.750 L solution.',.2,'mol/L',['c=n/V。','0.150/0.750=0.200 mol/L。']);
+A('a','molarity','20.0 mL、1.20 M 溶液稀釋成 100.0 mL，求終濃度。','Dilute 20.0 mL of 1.20 M solution to 100.0 mL. Find final molarity.',.24,'mol/L',['c₁V₁=c₂V₂。','1.20×20.0/100.0=0.240 M。']);
+A('a','redox','NO₃⁻ 中 N 的氧化數是多少？','Find the oxidation number of nitrogen in nitrate.',5,'',['設 N 為 x，O 為 −2。','x+3(−2)=−1 → x=+5。']);
+A('a','redox','Mg + 2Ag⁺ → Mg²⁺ + 2Ag，何者為氧化劑？','Identify the oxidizing agent in Mg + 2Ag+ → Mg2+ + 2Ag.','Ag+','',['Mg 由 0 升到 +2；Ag⁺ 由 +1 降到 0。','Ag⁺ 被還原，因此是氧化劑。'],'',['Mg','Ag+','Mg2+','Ag']);
+A('a','redox','Cu²⁺ + 2e⁻ → Cu 屬於何種反應？','Classify Cu2+ + 2e− → Cu.','還原 / Reduction','',['銅的氧化數 +2→0。','得到電子，為還原。'],'',['氧化 / Oxidation','還原 / Reduction','兩者皆非 / Neither']);
+A('b','gas','定溫時，1.20 atm、2.00 L 氣體膨脹至 3.00 L，終壓力是多少？','At constant temperature, a gas initially at 1.20 atm and 2.00 L expands to 3.00 L. Find the final pressure.',.8,'atm',['P₁V₁=P₂V₂。','P₂=1.20×2.00/3.00=0.800 atm。']);
+A('b','gas','0.500 mol 理想氣體在 25.0°C、2.00 atm 下的體積為何？R=0.082057 L·atm/(mol·K)。','Calculate volume of 0.500 mol ideal gas at 25.0°C and 2.00 atm.',.5*.082057*298.15/2,'L',['T=298.15 K。','V=nRT/P≈6.12 L。']);
+A('b','gas','固定溫度與壓力，原本 2.50 mol 氣體體積 15.0 L，增加到 4.00 mol 時體積多少？','At fixed temperature and pressure, a 2.50 mol sample occupies 15.0 L. Find volume at 4.00 mol.',24,'L',['在 P、T 不變時 V/n 為常數。','V₂=15.0×4.00/2.50=24.0 L。']);
+A('b','dalton','混合物含 1.0 mol He、3.0 mol Ne，總壓 2.00 atm。氦氣分壓是多少？','A mixture contains 1.0 mol He and 3.0 mol Ne at 2.00 atm total pressure. Find He partial pressure.',.5,'atm',['X(He)=1/(1+3)=0.25。','P(He)=0.25×2.00=0.500 atm。']);
+A('b','dalton','三種氣體分壓為 100、200、50 kPa，總壓為何？','Three gases have partial pressures 100, 200 and 50 kPa. Find total pressure.',350,'kPa',['道耳頓定律 Ptotal=ΣPᵢ。','100+200+50=350 kPa。']);
+A('b','heat','系統放熱 150 J，外界對系統做功 200 J。求 ΔU。','A system releases 150 J of heat while the surroundings do 200 J work on it. Find ΔU.',50,'J',['q=−150 J，w=+200 J。','ΔU=−150+200=50 J。']);
+A('b','heat','100.0 g 水升溫 5.00°C（c=4.184 J/(g·°C)），吸收熱量多少？','Calculate the heat absorbed by 100.0 g water warming by 5.00°C.',2092,'J',['q=mcΔT。','100.0×4.184×5.00=2092 J。']);
+const skillGroups=[
+['2-matter-1','2-matter-4'],['2-matter-2','2-matter-3'],
+['2-atom-1','2-atom-3'],['2-atom-2','2-atom-4'],['2-periodic-1','2-periodic-4'],['2-periodic-2','2-periodic-3'],
+['2-ionic-1','2-ionic-2'],['2-ionic-3','2-ionic-4'],['2-covalent-1','2-covalent-2'],['2-covalent-3','2-covalent-4'],
+['3-mole-1','3-mole-4'],['3-mole-2','3-mole-5'],['3-mole-3','3-mole-6'],['3-empirical-1','3-empirical-2'],['3-empirical-3','3-empirical-4'],
+['3-stoich-1','3-stoich-3'],['3-stoich-2','3-stoich-4'],['3-limiting-1','3-limiting-3'],['3-limiting-2','3-limiting-4'],
+['a-molarity-1','a-molarity-3'],['a-molarity-2','a-molarity-4'],['a-redox-1','a-redox-4'],['a-redox-2','a-redox-5'],['a-redox-3','a-redox-6'],
+['b-gas-1','b-gas-4'],['b-gas-2','b-gas-5'],['b-gas-3','b-gas-6'],['b-dalton-1','b-dalton-3'],['b-dalton-2','b-dalton-4'],['b-heat-1','b-heat-3'],['b-heat-2','b-heat-4']];
+for (const q of Q){let group=skillGroups.find(g=>g.includes(q.id));q.skill=group?group[0]:q.ch+'-'+q.t;}
+
 const $=id=>document.getElementById(id),KEY='chemistry-study-v1';
 const byId=Object.fromEntries(Q.map(q=>[q.id,q])),moduleById=Object.fromEntries(modules.map(x=>[x.id,x]));
 const blank=()=>({attempts:0,correct:0,solved:{},wrong:{},english:false});
@@ -170,7 +204,7 @@ function renderQuestion(){
  $('promptZh').textContent=q.zh;$('promptEn').textContent=q.en;$('promptZh').hidden=state.english;$('promptEn').className=state.english?'prompt':'en';
  $('reviewMode').hidden=!mode;$('reviewMode').textContent=mode;
  $('answerArea').innerHTML=q.options?'<div class="answer-label">選擇答案 / Select answer</div>'+q.options.map((a,i)=>'<label class="choice"><input type="radio" name="choice" value="'+i+'"><span>'+esc(a)+'</span></label>').join(''):'<label class="answer-label" for="answerInput">你的答案 / Your answer</label><div class="answer-row"><input id="answerInput" type="text" autocomplete="off" spellcheck="false" placeholder="'+(typeof q.ans==='number'?'例如 2.49 或 2.49e3':q.t==='balance'?'例如 1,2,3':'輸入化學式')+'"><span class="unit">'+esc(q.unit)+'</span></div>';
- $('feedback').hidden=true;$('solution').hidden=true;$('solution').innerHTML='';$('checkBtn').disabled=false;$('saveBtn').textContent=state.wrong[q.id]?'✓ 已在錯題本':'＋ 加入錯題本';$('saveBtn').disabled=!!state.wrong[q.id];$('variantBtn').disabled=!Q.some(x=>x.ch===q.ch&&x.t===q.t&&x.id!==q.id);
+ $('feedback').hidden=true;$('solution').hidden=true;$('solution').innerHTML='';$('checkBtn').disabled=false;$('saveBtn').textContent=state.wrong[q.id]?'✓ 已在錯題本':'＋ 加入錯題本';$('saveBtn').disabled=!!state.wrong[q.id];$('variantBtn').disabled=!Q.some(x=>x.skill===q.skill&&x.id!==q.id);
 }
 function renderNotebook(){
  const list=Object.entries(state.wrong).sort((a,b)=>b[1].at-a[1].at);$('notebookCount').textContent=list.length+' 題';$('reviewAll').disabled=!list.length;
@@ -181,7 +215,7 @@ function refreshProgress(){updateStats();renderChapters();renderNotebook();$('sa
 function renderAll(){updateStats();renderChapters();renderTopics();renderSelectors();renderQuestion();renderNotebook()}
 function selectChapter(id){ch=id;topic='all';reviewQueue=[];mode='';question=activeQuestions()[0];renderAll()}
 function openQuestion(q,m=''){ch=q.ch;topic=q.t;question=q;mode=m;renderAll();$('practice').scrollIntoView({behavior:'smooth',block:'start'})}
-function openVariant(q){const candidates=Q.filter(x=>x.ch===q.ch&&x.t===q.t&&x.id!==q.id);if(!candidates.length)return;const remaining=candidates.filter(x=>!state.solved[x.id]),choices=remaining.length?remaining:candidates;openQuestion(choices[Math.floor(Math.random()*choices.length)],'同考點變化題 / Same-concept practice')}
+function openVariant(q){const candidates=Q.filter(x=>x.skill===q.skill&&x.id!==q.id);if(!candidates.length)return;const remaining=candidates.filter(x=>!state.solved[x.id]),choices=remaining.length?remaining:candidates;openQuestion(choices[Math.floor(Math.random()*choices.length)],'同考點變化題 / Same-concept practice')}
 function addWrong(q,raw,miss){const old=state.wrong[q.id]||{misses:0,last:'',at:0,mastered:false};state.wrong[q.id]={misses:old.misses+(miss?1:0),last:raw?String(raw).slice(0,160):old.last,at:Date.now(),mastered:false}}
 function showSolution(){const q=question;$('solution').hidden=false;$('solution').innerHTML='<h3>逐步詳解 / Step-by-step solution</h3><div class="small">'+esc(term(q)[4])+'</div><ol>'+q.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol><div class="answer-key">答案 / Answer：'+esc(typeof q.ans==='number'?numberText(q.ans):q.ans)+' '+esc(q.unit)+'</div>'}
 $('topicSelect').onchange=e=>{topic=e.target.value;mode='';reviewQueue=[];question=activeQuestions()[0];renderAll()};
@@ -198,6 +232,7 @@ $('redoBtn').onclick=()=>{renderQuestion();setFeedback('已重設本題，可以
 $('nextBtn').onclick=()=>{if(reviewQueue.length){openQuestion(byId[reviewQueue.shift()],'錯題複習 / Review queue');return}const pool=activeQuestions(),i=pool.findIndex(x=>x.id===question.id);question=pool[(i+1)%pool.length];mode='';renderSelectors();renderQuestion()};
 $('variantBtn').onclick=()=>{reviewQueue=[];openVariant(question)};
 $('saveBtn').onclick=()=>{addWrong(question,'',false);persist();refreshProgress();setFeedback('已加入錯題本。')};
+$('resetBtn').onclick=()=>{if(confirm('確定清除這個瀏覽器的答題紀錄與錯題本？此操作無法復原，建議先匯出。')){state=blank();persist();$('englishOnly').checked=false;selectChapter('2');setFeedback('本機學習紀錄已清除。','good')}};
 $('reviewAll').onclick=()=>{reviewQueue=Object.keys(state.wrong);if(!reviewQueue.length)return;openQuestion(byId[reviewQueue.shift()],'錯題複習 / Review queue')};
 $('exportBtn').onclick=()=>{const blob=new Blob([JSON.stringify({app:'chemistry-study',version:1,state},null,2)],{type:'application/json'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='chemistry-study-progress.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
 $('importBtn').onclick=()=>$('importFile').click();
