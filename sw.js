@@ -1,0 +1,5 @@
+const CACHE="chemistry-static-v6";
+const STATIC=["./","./index.html","./style.css?v=6","./content.js?v=6","./progress.js?v=6","./app.js?v=6","./cloud-sync.js?v=6","./extras.js?v=6"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(STATIC)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith("chemistry-static-")&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{if(e.request.method!=="GET"||new URL(e.request.url).origin!==location.origin)return;let u=new URL(e.request.url);if(!u.pathname.startsWith(new URL(self.registration.scope).pathname))return;e.respondWith(fetch(e.request).then(r=>{if(r.ok&&(e.request.mode==="navigate"||STATIC.some(p=>new URL(p,self.registration.scope).href===u.href))){let c=r.clone();caches.open(CACHE).then(x=>x.put(e.request,c))}return r}).catch(()=>caches.match(e.request).then(r=>r||(e.request.mode==="navigate"?caches.match("./"):Response.error()))))});
