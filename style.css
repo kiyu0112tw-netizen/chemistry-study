@@ -17,3 +17,12 @@
 :root[data-theme=dark] .primary{color:#102b3f;background:#9ce3cd}
 :root[data-theme=dark] .chem-condition{color:#ff969a}:root[data-theme=dark] .chem-term,:root[data-theme=dark] .vocab-item b{color:#ffb774}:root[data-theme=dark] .chem-data{color:#8acbff}
 :root[data-theme=dark] .badge{color:#d9eaf0;background:#294450;border-color:#536c78}
+.chapters{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:940px){.chapters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:520px){.chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+:root[data-theme=dark] header{background:#1d3440;border-color:#425c69}
+:root[data-theme=dark] .brand,:root[data-theme=dark] .brand small{color:#e2eff4}
+:root[data-theme=dark] :is(.chapter.selected,.final-card.selected,.navbtn.active,.tabs button.selected){background:#176963;color:#fff;border-color:#76d7c4}
+:root[data-theme=dark] .chapter.selected small,:root[data-theme=dark] .chapter.selected span{color:#d0f8ef}
+:root[data-theme=dark] :is(.tag,.outline,.ref){background:#294450;color:#c4eee7;border-color:#536c78}
+:root[data-theme=dark] .record-result.correct{color:#92e6b9}:root[data-theme=dark] .record-result.wrong{color:#ff969a}

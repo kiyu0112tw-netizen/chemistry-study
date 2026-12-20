@@ -9,3 +9,17 @@ bank.push(...[
 {id:"multi-5-1",ch:5,topic:"氣體定律",skill:"5-gas",en:"Which statements are correct for an ideal gas at constant amount? Select all.",zh:"固定莫耳數的理想氣體，下列敘述哪些正確？（多選）",type:"multi",options:["At constant T, P is inversely proportional to V / 恆溫 P 與 V 反比","Use Celsius directly in PV=nRT / 直接代攝氏溫度","At constant P, V is proportional to absolute T / 恆壓 V 與絕對溫度成正比","At constant V, P is independent of T / 恆容 P 不受 T 影響"],answer:[0,2],unit:"",hint:"PV=nRT，固定 n 時按題目條件消去常數。溫度須為 K。",formula:"PV=nRT",variables:"P atm；V L；n mol；T K；R=0.082057 L·atm/(mol·K)",steps:["固定 T：PV=常數，壓力和體積反比。","固定 P：V/T=常數，體積正比絕對溫度。","固定 V：P/T=常數；不能使用 °C。"],level:"中階",variant:true},
 {id:"multi-6-1",ch:6,topic:"能量、熱與功",skill:"6-heat",en:"Which signs correspond to heat entering the system and expansion work done by the system? Select all true statements.",zh:"熱量進入系統、系統膨脹對外做功，以下正負號何者正確？（多選）",type:"multi",options:["q > 0","q < 0","w > 0","w < 0"],answer:[0,3],unit:"",hint:"以系統的角度判斷能量流向。",formula:"ΔE=q+w；w=−PextΔV",variables:"q 熱量；w 對系統做功；Pext 外壓；ΔV 體積變化",steps:["熱量進入系統，q 為正。","膨脹 ΔV>0，故 w 為負。"],level:"基礎",variant:true}
 ]);
+// Per-question formula selection and exact integer grading.
+for(const q of bank){
+ if(/^2-(atom|periodic|ionic)-/.test(q.id)&&q.type==="number"||q.type==="number"&&/oxidation number/i.test(q.en))q.tol=0;
+ if(["b-heat-2","b-heat-4"].includes(q.id)){q.topic="熱量計與比熱";q.formula="q = mcΔT";q.variables="q：熱量 (J)；m：質量 (g)；c：比熱 J/(g·K)；ΔT：溫差 (K 或 °C)";q.hint="質量以 g、比熱 J/(g·K)，溫度變化末溫減初溫；ΔT 的 °C 和 K 數值相同。"}
+ if(q.ch===5&&q.type==="number"&&q.topic==="氣體定律"){
+  if(/constant temperature|恆溫|定溫/.test(q.en+" "+q.zh)&&!q.en.includes("pressure and temperature")){q.formula="P₁V₁ = P₂V₂";q.variables="P₁、P₂：初末壓力；V₁、V₂：初末體積（各自同單位）；n、T 固定";q.hint="固定莫耳數與溫度才用 Boyle 定律，壓力與體積反比。壓力或體積單位須統一。"}
+  else if(/constant P and T|fixed temperature and pressure|constant pressure and temperature|恆壓恆溫/.test(q.en+" "+q.zh)){q.formula="V₁/n₁ = V₂/n₂（同種氣體 V₁/m₁=V₂/m₂）";q.variables="V：體積；n：莫耳數 (mol)；m：質量（同單位）；P、T 固定";q.hint="固定壓力與溫度時 V∝n；同一氣體可直接用質量比。"}
+  else if(q.id==="new-5-gas-2"){q.formula="V₁/T₁ = V₂/T₂";q.variables="V：體積；T：絕對溫度 K；P、n 固定";q.hint="Charles 定律；勿直接代入攝氏溫度。"}
+  else{q.formula="PV = nRT";q.variables="P：atm；V：L；n：mol；T：K；R=0.082057 L·atm/(mol·K)";q.hint="先把溫度轉 K、壓力轉 atm、體積轉 L，再依所求量移項。"}
+ }
+ if(q.id==="3-empirical-2")q.en+=" Use C=12.01, H=1.008, O=16.00 g/mol.";
+ if(q.id==="3-empirical-3")q.en+=" The molar mass of CH₂O is 30.03 g/mol.";
+ if(q.id==="2-matter-2")q.en=q.en.replace("sample","calcium carbonate sample");
+}

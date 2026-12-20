@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#102b3f"><title>化學研究室｜普通化學</title>
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header><div class="wrap top"><a class="brand" href="#home"><span class="mark">◆</span><span>化學研究室<small>General Chemistry</small></span></a><nav aria-label="主選單"><button data-view="study" class="navbtn active">章節學習</button><button data-view="final" class="navbtn final-nav">期末總複習</button><button data-view="exam" class="navbtn">作業題</button><button id="mockBtn" class="navbtn">模擬考</button><button data-view="wrong" class="navbtn">錯題本 <span id="navWrong">0</span></button></nav><div class="account-actions"><button class="outline" id="themeBtn" aria-pressed="false">深色模式</button><button class="outline" id="backupBtn" title="查看、匯出或匯入學習紀錄">學習紀錄</button><button class="account-btn" id="accountBtn">本機帳號</button><button class="account-btn" id="cloudBtn">雲端同步</button></div></div></header>
@@ -55,7 +55,7 @@
 <div id="cloudSignedIn" hidden><p id="cloudUser"></p><p class="muted">作答後自動同步；切回網站時也會更新。沒有網路時先存本機，恢復連線後再同步。</p><div class="actions"><button id="cloudSyncNow" class="primary">立即同步</button><button id="cloudMigrate" class="outline">合併舊本機紀錄</button><button id="cloudLogout" class="outline">登出雲端</button></div><p class="muted" id="cloudMigrationHint"></p></div>
 <p id="cloudMessage" role="status">正在連線…</p>
 </dialog>
-<dialog id="mockDialog" class="records-dialog"><div class="dialog-head"><h2>模擬考 · Mock exam</h2><button class="outline" id="mockClose">關閉</button></div><div id="mockSetup"><p>從指定範圍抽題，交卷後一次顯示分數及詳解，不提前判分。</p><div class="filters"><label>範圍<select id="mockScope"><option value="final">期末暫列 CH4–6</option><option value="all">全部 CH2–6</option><option value="2">CH2</option><option value="3">CH3</option><option value="4">CH4</option><option value="5">CH5</option><option value="6">CH6</option></select></label><label>題數<select id="mockCount"><option>10</option><option>20</option></select></label></div><button class="primary" id="mockStart">開始作答</button></div><div id="mockBody"></div><div id="mockResult" role="status"></div></dialog><script src="content.js?v=6"></script><script src="progress.js?v=6"></script><script src="app.js?v=6"></script>
-<script src="cloud-sync.js?v=6"></script><script src="extras.js?v=6"></script>
+<dialog id="mockDialog" class="records-dialog"><div class="dialog-head"><h2>模擬考 · Mock exam</h2><button class="outline" id="mockClose">關閉</button></div><div id="mockSetup"><p>從指定範圍抽題，交卷後一次顯示分數及詳解，不提前判分。</p><div class="filters"><label>範圍<select id="mockScope"><option value="final">期末暫列 CH4–6</option><option value="all">全部 CH2–6</option><option value="2">CH2</option><option value="3">CH3</option><option value="4">CH4</option><option value="5">CH5</option><option value="6">CH6</option></select></label><label>題數<select id="mockCount"><option>10</option><option>20</option></select></label></div><button class="primary" id="mockStart">開始作答</button></div><div id="mockBody"></div><div id="mockResult" role="status"></div></dialog><script src="content.js?v=7"></script><script src="progress.js?v=7"></script><script src="app.js?v=7"></script>
+<script src="cloud-sync.js?v=7"></script><script src="extras.js?v=7"></script>
 </body></html>
 
